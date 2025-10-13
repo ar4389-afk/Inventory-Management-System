@@ -17,15 +17,29 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/**").permitAll()
                 .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/**/*.html").permitAll()
+                .requestMatchers("/api/users/**").hasRole("ADMIN")
+                .requestMatchers("/api/dashboard/**").hasAnyRole("ADMIN", "MANAGER", "STAFF")
+                .requestMatchers("/api/products/**").hasAnyRole("ADMIN", "MANAGER", "STAFF")
+                .requestMatchers("/api/categories/**").hasAnyRole("ADMIN", "MANAGER")
+                .requestMatchers("/api/suppliers/**").hasAnyRole("ADMIN", "MANAGER")
+                .requestMatchers("/api/purchases/**").hasAnyRole("ADMIN", "MANAGER")
+                .requestMatchers("/api/sales/**").hasAnyRole("ADMIN", "MANAGER", "STAFF")
+                .requestMatchers("/api/warehouses/**").hasAnyRole("ADMIN", "MANAGER")
+                .requestMatchers("/api/stock-alerts/**").hasAnyRole("ADMIN", "MANAGER", "STAFF")
+                .requestMatchers("/api/reports/**").hasAnyRole("ADMIN", "MANAGER")
                 .anyRequest().authenticated()
             )
+            .httpBasic()
+            .and()
             .formLogin(form -> form
                 .loginPage("/login.html")
+                .defaultSuccessUrl("/index.html", true)
                 .permitAll()
             )
-            .logout(logout -> logout.permitAll());
+            .logout(logout -> logout
+                .logoutSuccessUrl("/login.html")
+                .permitAll());
 
         return http.build();
     }

@@ -105,7 +105,101 @@ async function saveSupplier(event) {
     }
 }
 
+async function loadUsers() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/users`);
+        const users = await response.json();
+        
+        const tbody = document.getElementById('usersTable');
+        tbody.innerHTML = users.map(user => `
+            <tr>
+                <td>${user.username}</td>
+                <td>${user.fullName}</td>
+                <td>${user.email}</td>
+                <td><span class="badge badge-${user.role === 'ADMIN' ? 'danger' : 'success'}">${user.role}</span></td>
+                <td><span class="badge ${user.active ? 'badge-success' : 'badge-danger'}">${user.active ? 'Active' : 'Inactive'}</span></td>
+                <td>
+                    ${!user.active ? `<button class="btn btn-success" onclick="activateUser(${user.id})">Activate</button>` : `<button class="btn btn-danger" onclick="deactivateUser(${user.id})">Deactivate</button>`}
+                </td>
+            </tr>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading users:', error);
+        document.getElementById('usersTable').innerHTML = '<tr><td colspan="6" class="text-center">Admin access required</td></tr>';
+    }
+}
+
+function openAddUserModal() {
+    document.getElementById('userModal').classList.add('active');
+}
+
+function closeUserModal() {
+    document.getElementById('userModal').classList.remove('active');
+}
+
+async function saveUser(event) {
+    event.preventDefault();
+    
+    const user = {
+        username: document.getElementById('username').value,
+        password: document.getElementById('userPassword').value,
+        fullName: document.getElementById('fullName').value,
+        email: document.getElementById('userEmail').value,
+        role: document.getElementById('userRole').value,
+        active: true
+    };
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/users`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(user)
+        });
+
+        if (response.ok) {
+            alert('User added!');
+            closeUserModal();
+            loadUsers();
+        }
+    } catch (error) {
+        console.error('Error saving user:', error);
+    }
+}
+
+async function deactivateUser(id) {
+    if (!confirm('Deactivate this user?')) return;
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/users/${id}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            alert('User deactivated!');
+            loadUsers();
+        }
+    } catch (error) {
+        console.error('Error deactivating user:', error);
+    }
+}
+
+async function activateUser(id) {
+    try {
+        const response = await fetch(`${API_BASE_URL}/users/${id}/activate`, {
+            method: 'PUT'
+        });
+
+        if (response.ok) {
+            alert('User activated!');
+            loadUsers();
+        }
+    } catch (error) {
+        console.error('Error activating user:', error);
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     loadCategories();
     loadSuppliers();
+    loadUsers();
 });
