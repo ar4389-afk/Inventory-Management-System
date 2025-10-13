@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Inventory Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>📦 IMS</h2>
+            <p>Inventory System</p>
+        </div>
+        <nav class="nav-menu">
+            <a href="/index.html" class="nav-link">
+                <span class="icon">📊</span> Dashboard
+            </a>
+            <a href="/products.html" class="nav-link active">
+                <span class="icon">📦</span> Inventory
+            </a>
+            <a href="/purchases.html" class="nav-link">
+                <span class="icon">🛒</span> Purchases
+            </a>
+            <a href="/sales.html" class="nav-link">
+                <span class="icon">💰</span> Sales
+            </a>
+            <a href="/warehouses.html" class="nav-link">
+                <span class="icon">🏭</span> Warehouses
+            </a>
+            <a href="/stock-alerts.html" class="nav-link">
+                <span class="icon">🔔</span> Stock Alerts
+            </a>
+            <a href="/reports.html" class="nav-link">
+                <span class="icon">📈</span> Reports
+            </a>
+            <a href="/settings.html" class="nav-link">
+                <span class="icon">⚙️</span> Settings
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <h1>Products Inventory</h1>
+            <div class="user-info">
+                <span class="user-role">Admin</span>
+                <span class="user-name">System Administrator</span>
+            </div>
+        </header>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="openAddProductModal()">+ Add New Product</button>
+            <button class="btn btn-warning" onclick="loadLowStockProducts()">⚠️ View Low Stock</button>
+        </div>
+
+        <div class="table-card">
+            <h3>All Products</h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Cost Price</th>
+                            <th>Selling Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable">
+                        <tr>
+                            <td colspan="8" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Product</h2>
+                <span class="close" onclick="closeProductModal()">&times;</span>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <div class="form-group">
+                    <label>SKU*</label>
+                    <input type="text" id="sku" required>
+                </div>
+                <div class="form-group">
+                    <label>Product Name*</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category*</label>
+                    <select id="categoryId" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Cost Price*</label>
+                    <input type="number" id="costPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Selling Price*</label>
+                    <input type="number" id="sellingPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Min Stock Level*</label>
+                    <input type="number" id="minStockLevel" value="10" required>
+                </div>
+                <div class="form-group">
+                    <label>Unit</label>
+                    <input type="text" id="unit" placeholder="e.g., pcs, kg, ltr">
+                </div>
+                <div class="form-group">
+                    <label>Supplier</label>
+                    <select id="supplierId"></select>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/products.js"></script>
+</body>
+</html>

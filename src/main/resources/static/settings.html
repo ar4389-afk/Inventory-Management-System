@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Inventory Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>📦 IMS</h2>
+            <p>Inventory System</p>
+        </div>
+        <nav class="nav-menu">
+            <a href="/index.html" class="nav-link">
+                <span class="icon">📊</span> Dashboard
+            </a>
+            <a href="/products.html" class="nav-link">
+                <span class="icon">📦</span> Inventory
+            </a>
+            <a href="/purchases.html" class="nav-link">
+                <span class="icon">🛒</span> Purchases
+            </a>
+            <a href="/sales.html" class="nav-link">
+                <span class="icon">💰</span> Sales
+            </a>
+            <a href="/warehouses.html" class="nav-link">
+                <span class="icon">🏭</span> Warehouses
+            </a>
+            <a href="/stock-alerts.html" class="nav-link">
+                <span class="icon">🔔</span> Stock Alerts
+            </a>
+            <a href="/reports.html" class="nav-link">
+                <span class="icon">📈</span> Reports
+            </a>
+            <a href="/settings.html" class="nav-link active">
+                <span class="icon">⚙️</span> Settings
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <h1>Settings & Configuration</h1>
+            <div class="user-info">
+                <span class="user-role">Admin</span>
+                <span class="user-name">System Administrator</span>
+            </div>
+        </header>
+
+        <div class="table-card">
+            <h3>Categories Management</h3>
+            <button class="btn btn-primary" onclick="openAddCategoryModal()">+ Add Category</button>
+            <br><br>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoriesTable">
+                        <tr>
+                            <td colspan="2" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <h3>Suppliers Management</h3>
+            <button class="btn btn-primary" onclick="openAddSupplierModal()">+ Add Supplier</button>
+            <br><br>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Contact Person</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="suppliersTable">
+                        <tr>
+                            <td colspan="4" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Category</h2>
+                <span class="close" onclick="closeCategoryModal()">&times;</span>
+            </div>
+            <form onsubmit="saveCategory(event)">
+                <div class="form-group">
+                    <label>Category Name*</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="categoryDesc" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="supplierModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Supplier</h2>
+                <span class="close" onclick="closeSupplierModal()">&times;</span>
+            </div>
+            <form onsubmit="saveSupplier(event)">
+                <div class="form-group">
+                    <label>Supplier Name*</label>
+                    <input type="text" id="supplierName" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Person*</label>
+                    <input type="text" id="contactPerson" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone*</label>
+                    <input type="tel" id="supplierPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="supplierEmail">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="supplierAddress" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/settings.js"></script>
+</body>
+</html>
