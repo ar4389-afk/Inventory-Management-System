@@ -1,46 +1,106 @@
-# Maven
-target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-pom.xml.next
-release.properties
-dependency-reduced-pom.xml
-buildNumber.properties
-.mvn/timing.properties
-.mvn/wrapper/maven-wrapper.jar
-
 # Java
 *.class
-*.log
 *.jar
 *.war
-*.nar
 *.ear
-*.zip
-*.tar.gz
-*.rar
-hs_err_pid*
 
-# IDE
+# Maven
+/target/
+!/target/classes/application.properties
+**/target/
+
+# IntelliJ IDEA
 .idea/
 *.iws
 *.iml
 *.ipr
+out/
+
+# VS Code
 .vscode/
-.settings/
+.history/
+
+# Eclipse
 .project
 .classpath
+.settings/
 
-# OS
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+build/
+
+# OS files
 .DS_Store
 Thumbs.db
-
-# Spring Boot
-HELP.md
-.gradle
-build/
+desktop.ini
 
 # Logs
 logs/
 *.log
+
+# Temporary files
+tmp/
+*.tmp
+*.swp
+
+# Environment / Secrets
+*.env
+*.local
+.env.*
+secret.properties
+
+# Replit specific
+.replit
+replit.nix
+replit.env
+.replit_seed
+/.replit
+/.replit.toml
+replit.*
+.replit/*
+
+# Node / front-end (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+/dist
+/build
+
+# Gradle
+.gradle/
+build/
+
+# Generated sources
+/generated-sources/
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE specific project files
+*.sublime-workspace
+*.sublime-project
+
+# Coverage
+coverage/
+*.lcov
+
+# Sensitive files
+credentials.json
+key.jks
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# Others
+*.class
+*.log
+*.cache
+
+# Allow keeping static resources if already built in target (but ignore other build outputs)
+# If you want to exclude target entirely, keep /target/ above.
+
+# End of .gitignore

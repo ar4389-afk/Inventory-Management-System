@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales - Inventory Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>📦 IMS</h2>
+            <p>Inventory System</p>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span class="icon">📊</span> Dashboard
+            </a>
+            <a href="products.html" class="nav-link">
+                <span class="icon">📦</span> Inventory
+            </a>
+            <a href="purchases.html" class="nav-link">
+                <span class="icon">🛒</span> Purchases
+            </a>
+            <a href="sales.html" class="nav-link active">
+                <span class="icon">💰</span> Sales
+            </a>
+            <a href="warehouses.html" class="nav-link">
+                <span class="icon">🏭</span> Warehouses
+            </a>
+            <a href="stock-alerts.html" class="nav-link">
+                <span class="icon">🔔</span> Stock Alerts
+            </a>
+            <a href="reports.html" class="nav-link">
+                <span class="icon">📈</span> Reports
+            </a>
+            <a href="settings.html" class="nav-link">
+                <span class="icon">⚙️</span> Settings
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <h1>Sales & Orders</h1>
+            <div class="user-info">
+                <span class="user-role">Admin</span>
+                <span class="user-name">System Administrator</span>
+            </div>
+        </header>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="openCreateSaleModal()">+ Create New Sale</button>
+        </div>
+
+        <div class="table-card">
+            <h3>All Sales</h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Total Amount</th>
+                            <th>Discount</th>
+                            <th>Final Amount</th>
+                            <th>Payment Method</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTable">
+                        <tr>
+                            <td colspan="8" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="saleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Sale</h2>
+                <span class="close" onclick="closeSaleModal()">&times;</span>
+            </div>
+            <form id="saleForm" onsubmit="saveSale(event)">
+                <div class="form-group">
+                    <label>Customer Name*</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Customer Phone</label>
+                    <input type="tel" id="customerPhone">
+                </div>
+                <div class="form-group">
+                    <label>Customer Email</label>
+                    <input type="email" id="customerEmail">
+                </div>
+                <div class="form-group">
+                    <label>Warehouse*</label>
+                    <select id="warehouseId" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Discount</label>
+                    <input type="number" id="discount" value="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method*</label>
+                    <select id="paymentMethod" required>
+                        <option value="CASH">Cash</option>
+                        <option value="CARD">Card</option>
+                        <option value="UPI">UPI</option>
+                        <option value="NET_BANKING">Net Banking</option>
+                    </select>
+                </div>
+                <h4>Sale Items</h4>
+                <div id="saleItems">
+                    <div class="form-group">
+                        <label>Product*</label>
+                        <select class="productSelect" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity*</label>
+                        <input type="number" class="quantityInput" value="1" min="1" required>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-success" onclick="addSaleItem()">+ Add Another Item</button>
+                <br><br>
+                <button type="submit" class="btn btn-primary">Create Sale</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/sales.js"></script>
+</body>
+</html>

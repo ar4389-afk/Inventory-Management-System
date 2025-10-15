@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>📦 IMS</h2>
+            <p>Inventory System</p>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link active">
+                <span class="icon">📊</span> Dashboard
+            </a>
+            <a href="products.html" class="nav-link">
+                <span class="icon">📦</span> Inventory
+            </a>
+            <a href="purchases.html" class="nav-link">
+                <span class="icon">🛒</span> Purchases
+            </a>
+            <a href="sales.html" class="nav-link">
+                <span class="icon">💰</span> Sales
+            </a>
+            <a href="warehouses.html" class="nav-link">
+                <span class="icon">🏭</span> Warehouses
+            </a>
+            <a href="stock-alerts.html" class="nav-link">
+                <span class="icon">🔔</span> Stock Alerts
+            </a>
+            <a href="reports.html" class="nav-link">
+                <span class="icon">📈</span> Reports
+            </a>
+            <a href="settings.html" class="nav-link">
+                <span class="icon">⚙️</span> Settings
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <h1>Dashboard</h1>
+            <div class="user-info">
+                <span class="user-role">Admin</span>
+                <span class="user-name">System Administrator</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="metric-card">
+                <div class="metric-icon" style="background: #4CAF50;">📦</div>
+                <div class="metric-info">
+                    <h3 id="totalProducts">0</h3>
+                    <p>Total Products</p>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon" style="background: #2196F3;">📊</div>
+                <div class="metric-info">
+                    <h3 id="totalStock">0</h3>
+                    <p>Total Stock Items</p>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon" style="background: #FF9800;">⚠️</div>
+                <div class="metric-info">
+                    <h3 id="lowStockCount">0</h3>
+                    <p>Low Stock Items</p>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon" style="background: #9C27B0;">💵</div>
+                <div class="metric-info">
+                    <h3 id="monthlyRevenue">₹0</h3>
+                    <p>Monthly Revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3>Stock Status Overview</h3>
+                <canvas id="stockChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Monthly Sales Trend</h3>
+                <canvas id="salesChart"></canvas>
+            </div>
+        </div>
+
+        <div class="tables-container">
+            <div class="table-card">
+                <h3>Low Stock Products</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Product Name</th>
+                                <th>Current Stock</th>
+                                <th>Min Level</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lowStockTable">
+                            <tr>
+                                <td colspan="5" class="text-center">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <h3>Recent Sales</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentSalesTable">
+                            <tr>
+                                <td colspan="4" class="text-center">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>
